@@ -489,6 +489,15 @@ export function koulutuksenOsaLaajuusYksikko(koulutustyyppi?: string) {
 
 export function koulutuksenOsaTavoitteetOtsikko(koulutustyyppi?: string) {
   return koulutustyyppi === Koulutustyyppi.telmavalmentava ? 'osaamistavoitteet' : 'tavoitteet';
+
+}
+  
+export function laajuusYksikkoLyhenne(laajuusYksikko?: string) {
+  return _.toLower(laajuusYksikko || 'OPINTOPISTE') + '-lyhenne';
+}
+
+export function isTpo2026(peruste): boolean {
+  return _.toLower(peruste?.toteutus) === KoulutustyyppiToteutus.tpo2026;
 }
 
 export function koulutustyyppiTheme(koulutustyyppi: string) {
