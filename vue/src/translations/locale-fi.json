@@ -2095,6 +2095,8 @@
     "opintokokonaisuuden-sijainti": "Opintokokonaisuuden sijainti",
     "opintokokonaisuuden-tavoitteissa-virheita": "Opintokokonaisuuden tavoitteissa virheitä",
     "opintokokonaisuudet": "Opintokokonaisuudet",
+    "opintokokonaisuuksien-laajuus-alittaa-taiteenalan-vaiheen-laajuuden": "Opintokokonaisuuksien laajuuksien summa on pienempi kuin taiteenalan vaiheen laajuus",
+    "opintokokonaisuuksien-laajuus-ylittaa-taiteenalan-vaiheen-laajuuden": "Opintokokonaisuuksien laajuuksien summa ei saa olla suurempi kuin taiteenalan vaiheen laajuus",
     "opintokokonaisuus": "Opintokokonaisuus",
     "opintokokonaisuus-koodi-selite": "Koulutuksen järjestäjä voi hyödyntää opintokokonaisuuden ID:ta tallentaessaan tietoa Koski-palveluun",
     "opintokokonaisuutta": "Opintokokonaisuutta",

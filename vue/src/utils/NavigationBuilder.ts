@@ -11,7 +11,7 @@ export type NavigationType =
   | 'suorituspolku' | 'osasuorituspolku'
   | 'opintojaksot' | 'opintojakso'
   | 'perusopetusoppiaineet' | 'perusopetusoppiaine' | 'valinnaisetoppiaineet' | 'vuosiluokkakokonaisuus'
-  | 'taiteenala' | 'taiteenalavaihe' | 'linkkisivu';
+  | 'taiteenala' | 'taiteenala2026' | 'taiteenalavaihe' | 'linkkisivu';
 
 export interface NavigationNode {
   key?: number; // Unique identifier
@@ -556,6 +556,14 @@ export function setPerusteData(node: NavigationNode, rawNode: NavigationNodeDto)
       };
     }
     break;
+  case 'taiteenala2026':
+    node.location = {
+      name: 'perusteTaiteenala',
+      params: {
+        viiteId: String(rawNode.id),
+      },
+    };
+    break;
   case 'opintokokonaisuus':
     node.location = {
       name: 'perusteOpintokokonaisuus',
@@ -930,6 +938,15 @@ export function setOpetussuunnitelmaData(node: NavigationNode, rawNode: Navigati
       name: 'opetussuunnitelmataiteenala',
       params: {
         taiteenalaId: String(rawNode.id),
+      },
+    };
+    break;
+  case 'tpo_tekstikappale':
+    node.location = {
+      name: 'opetussuunnitelmatpotekstikappale',
+      params: {
+        taiteenalaId: String(_.get(rawNode, 'meta.taiteenalaId')),
+        tekstikappaleId: String(rawNode.id),
       },
     };
     break;
