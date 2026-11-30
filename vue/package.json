@@ -56,6 +56,9 @@
     "node": "^24"
   },
   "packageManager": "yarn@4.13.0",
+  "//": {
+    "parse5": "CVE-2026-133245; transitive from @unhead/vue"
+  },
   "resolutions": {
     "parse5": "8.1.1"
   },
