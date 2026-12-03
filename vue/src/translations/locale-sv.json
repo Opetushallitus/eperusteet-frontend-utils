@@ -2109,5 +2109,8 @@
     "siirry-talla-hetkella": "Gå till",
     "paikallinen-tutkinnon-osa-koodi-selite": "Koden får endast innehålla siffror och sifferserien får vara minst fyra tecken lång.",
     "opintopiste-lyhenne": "sp",
+    "opetustunti": "Undervisningstimme",
+    "opetustunti-lyhenne": "ut",
+    "opetustunti-partitiivi": "undervisningstimmar",
     "tunti-lyhenne": "h"
 }
