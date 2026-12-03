@@ -121,11 +121,12 @@ export function nimiValidator(kielet: Kieli[]) {
   };
 }
 
-export function koodiValidator(min = 3, allowEmpty = false, allowOnlyNumbers = false) {
+export function koodiValidator(min = 3, allowEmpty = false, allowOnlyNumbers = false, max?: number) {
   return {
     koodi: {
       ...(!allowEmpty && { required }),
       'min-length': minLength(min),
+      ...(max && { 'max-length': maxLength(max) }),
       ...(!allowOnlyNumbers && { onlyCharacterOrNumber }),
       ...(allowOnlyNumbers && { onlyNumbers }),
     },
