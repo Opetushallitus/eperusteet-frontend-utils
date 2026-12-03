@@ -1509,7 +1509,7 @@
     "lukiooppiaineet-puu-tab-header": "Opetussuunnitelma",
     "lukiorakenne-palautettu": "Valittu versio palautettu onnistuneesti",
     "lukitus-ajankohta": "Aloitettu",
-    "lukitus-kayttajalla": "Sivu on lukittu. Käyttäjä {{user}} muokkaa sivua.",
+    "toinen-kayttaja-muokkaa-sivua": "Toinen käyttäjä muokkaa sivua. Muokkaus on lukittu muilta kunnes toinen käyttäjä vapauttaa sivun.",
     "lukitus-vapautuu": "Vapautuu",
     "lukko-kayttajalla": "Osa on muokattavana käyttäjällä",
     "lukuoikeus": "Lukuoikeus",

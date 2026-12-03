@@ -2,7 +2,7 @@ import axios from 'axios';
 import { createLogger } from '../utils/logger';
 import _ from 'lodash';
 import { Kielet } from '../stores/kieli';
-import { $fail, $t } from '../utils/globals';
+import { $fail, $t, $warning } from '../utils/globals';
 import { Virheet } from '@shared/stores/virheet';
 import { Kieli } from '@shared/tyypit';
 
@@ -14,7 +14,12 @@ axios.defaults.xsrfHeaderName = 'CSRF';
 
 export function axiosHandler(msg: string) {
   return async (err: any) => {
-    $fail(errorMessage(err), undefined, errorNotificationDuration());
+    if (err?.response?.data?.avain === 'server-lukitus') {
+      $warning('toinen-kayttaja-muokkaa-sivua');
+    }
+    else {
+      $fail(errorMessage(err), undefined, errorNotificationDuration());
+    }
     Virheet.lisaaVirhe({ state: { error: err } });
     throw err;
   };

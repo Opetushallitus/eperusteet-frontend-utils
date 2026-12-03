@@ -308,10 +308,6 @@ export class EditointiStore {
     catch (err) {
       this.logger.error('Editoinnin aloitus epäonnistui:', err);
       this.state.currentLock = null;
-      await this.updateLockInfo();
-      if (this.currentLock.value) {
-        $fail($t('lukitus-kayttajalla', { user: this.currentLock.value.haltijaNimi || this.currentLock.value.haltijaOid }));
-      }
     }
     finally {
       this.state.disabled = false;

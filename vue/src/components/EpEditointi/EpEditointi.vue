@@ -137,28 +137,7 @@
                     </slot>
                   </EpDropdownItem>
                 </EpDropdown>
-                <div
-                  v-if="currentLock && features.lockable"
-                  class="flex items-center ml-2 mr-2"
-                >
-                  <div>
-                    <EpMaterialIcon
-                      class="mr-1 text-muted"
-                    >
-                      lock
-                    </EpMaterialIcon>
-                    {{ $t('sivu-lukittu') }}
-                  </div>
-                  <div class="grow ml-3">
-                    <div>
-                      {{ currentLock.haltijaNimi || currentLock.haltijaOid }}
-                    </div>
-                    <div class="text-muted">
-                      {{ $t('vapautuu') }}: {{ $ago(currentLock.vanhentuu) }}
-                    </div>
-                  </div>
-                </div>
-                <template v-else-if="!isEditing && features.editable && !versiohistoriaVisible">
+                <template v-if="!isEditing && features.editable && !versiohistoriaVisible">
                   <slot
                     name="muokkaa-content"
                     :data="inner"
@@ -680,7 +659,6 @@ const innerSupport = computed(() => {
   return null;
 });
 
-const currentLock = computed(() => props.store.currentLock || null);
 
 const isSaving = computed(() => props.store.isSaving || false);
 
