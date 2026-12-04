@@ -298,9 +298,8 @@ export class EditointiStore {
       if (!this.state.isNew) {
         await this.init();
       }
-      EditointiStore.editing.value = true;
-
       await this.lock();
+      EditointiStore.editing.value = true;
 
       if (this.config.start) {
         await this.config.start();
