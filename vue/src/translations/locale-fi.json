@@ -2705,6 +2705,7 @@
     "perusteen-korjaus-kuvaus": "Perusteen korjaus (pieni muutos)",
     "perusteen-kvliite-periytynyt": "Perusteen kv-liitteen sisällöt ovat periytyneet ja niitä ei voi muokata tässä näkymässä. Sisältöjä voi muokata perusteessa ",
     "perusteen-lataus": "Perusteen lataus",
+    "perusteen-moduulia-ei-olemassa": "Opintojaksoon on liitetty moduuleja, joita ei enää ole perusteessa",
     "perusteen-nimea-ei-ole-kaikilla-kielilla": "Perusteelle ei ole määritelty nimeä kaikilla kielillä.",
     "perusteen-nimi": "Perusteen nimi",
     "perusteen-osa-kaytossa-myos-seuraavissa": "Perusteen osa käytössä myös seuraavissa projekteissa",
