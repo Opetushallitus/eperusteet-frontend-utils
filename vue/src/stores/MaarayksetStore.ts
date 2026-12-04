@@ -17,6 +17,7 @@ export interface MaaraysQueryDto {
   poistunut?: boolean,
   luonnos?: boolean,
   julkaistu?: boolean,
+  poistettu?: boolean,
   sivu?: number;
   sivukoko?: number;
   jarjestysTapa?: string;
@@ -39,6 +40,9 @@ export class MaarayksetStore {
       query = {
         maaraysId: query.maaraysId,
         kieli: query.kieli,
+        luonnos: true,
+        julkaistu: true,
+        poistettu: true,
       };
     }
 
@@ -53,6 +57,7 @@ export class MaarayksetStore {
       query.poistunut,
       query.luonnos,
       query.julkaistu,
+      query.poistettu,
       query.sivu,
       query.sivukoko,
       query.jarjestysTapa,
