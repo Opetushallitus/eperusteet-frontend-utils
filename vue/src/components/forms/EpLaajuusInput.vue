@@ -1,6 +1,6 @@
 <template>
   <div v-if="!isEditing">
-    <div v-if="model">
+    <div v-if="naytettava">
       {{ model }}
       <slot>
         {{ $t('osaamispiste') }}
@@ -17,6 +17,14 @@
     <div class="flex items-center">
       <div class="grow">
         <ep-input
+          v-if="nollaSallittu"
+          v-model="tekstiarvo"
+          type="string"
+          :is-editing="isEditing"
+          :validation="validation"
+        />
+        <ep-input
+          v-else
           v-model="model"
           type="number"
           min="0"
@@ -37,14 +45,15 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import _ from 'lodash';
 import EpInput from '@shared/components/forms/EpInput.vue';
-import EpErrorWrapper from '../forms/EpErrorWrapper.vue';
 import { useVuelidate } from '@vuelidate/core';
 
 const props = defineProps({
   modelValue: {
     type: Number,
-    required: true,
+    required: false,
+    default: undefined,
   },
   isEditing: {
     type: Boolean,
@@ -54,15 +63,21 @@ const props = defineProps({
     type: Object,
     default: null,
   },
+  nollaSallittu: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const emit = defineEmits(['update:modelValue']);
+
+const MAKSIMI = 9999;
 
 // Use vuelidate for validation
 const v$ = useVuelidate();
 
 // Initialize the model with the value from props
-const model = ref(props.modelValue || 0);
+const model = ref(props.nollaSallittu ? props.modelValue : (props.modelValue || 0));
 
 // Watch for changes in the value prop
 watch(() => props.modelValue, (newValue) => {
@@ -71,11 +86,33 @@ watch(() => props.modelValue, (newValue) => {
 
 // Watch for changes to the model
 watch(() => model.value, (newValue) => {
+  if (props.nollaSallittu) {
+    return;
+  }
   if (!isNaN(Number(newValue))) {
-    model.value = Math.max(Math.min(9999, Number(newValue)), 0);
+    model.value = Math.max(Math.min(MAKSIMI, Number(newValue)), 0);
   }
   emit('update:modelValue', model.value);
 }, { immediate: true });
+
+const naytettava = computed(() => {
+  return props.nollaSallittu ? !_.isNil(model.value) : !!model.value;
+});
+
+const tekstiarvo = computed({
+  get: () => _.isNil(model.value) ? '' : String(model.value),
+  set: (arvo: string) => {
+    const syote = _.trim(arvo);
+    if (syote === '') {
+      model.value = null as any;
+      emit('update:modelValue', null);
+    }
+    else if (/^\d+$/.test(syote)) {
+      model.value = Math.min(MAKSIMI, Number(syote));
+      emit('update:modelValue', model.value);
+    }
+  },
+});
 
 const onInputFocus = () => {
   if (model.value === 0) {

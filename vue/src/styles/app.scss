@@ -108,6 +108,12 @@ img.content-image {
   background-color: rgba($yellow1, 0.14);
 }
 
+.alert-danger {
+  border-color: $alias-error;
+  background-color: rgba($alias-error, 0.08);
+  color: $alias-error;
+}
+
 .form-content {
   padding: 0 !important;
 }

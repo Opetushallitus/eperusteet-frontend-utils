@@ -5,6 +5,7 @@
       :class="{'w-[80px]': isEditing}"
       :is-editing="isEditing"
       :validation="validation.laajuus"
+      :nolla-sallittu="nollaSallittu"
     >
       <span />
     </EpLaajuusInput>
@@ -26,7 +27,7 @@
       </template>
     </EpMultiSelect>
     <div
-      v-if="!isEditing && model.laajuusYksikko && model.laajuus"
+      v-if="!isEditing && model.laajuusYksikko && laajuusAnnettu"
       class="ml-2"
     >
       <span> {{ $t(laajuusYksikkoLyhenne) }}</span>
@@ -40,12 +41,12 @@ import { useVuelidate } from '@vuelidate/core';
 import EpErrorWrapper from '../forms/EpErrorWrapper.vue';
 import EpMultiSelect from '@shared/components/forms/EpMultiSelect.vue';
 import EpLaajuusInput from '@shared/components/forms/EpLaajuusInput.vue';
-import { LaajuusYksikkoEnum } from '@shared/api/amosaa';
+import { LaajuusYksikko } from '@shared/tyypit';
 import _ from 'lodash';
 
 export interface Laajuus {
   laajuus?: number;
-  laajuusYksikko?: LaajuusYksikkoEnum;
+  laajuusYksikko?: LaajuusYksikko;
 }
 
 const props = defineProps({
@@ -59,6 +60,14 @@ const props = defineProps({
   },
   validationError: {
     type: Object,
+  },
+  laajuusYksikot: {
+    type: Array as () => LaajuusYksikko[],
+    required: false,
+  },
+  nollaSallittu: {
+    type: Boolean,
+    default: false,
   },
 });
 
@@ -79,15 +88,23 @@ const validation = computed(() => {
 });
 
 const laajuusYksikot = computed(() => {
+  if (props.laajuusYksikot) {
+    return props.laajuusYksikot;
+  }
+
   return [
-    LaajuusYksikkoEnum.OPINTOPISTE,
-    LaajuusYksikkoEnum.OPINTOVIIKKO,
-    LaajuusYksikkoEnum.TUNTI,
-    LaajuusYksikkoEnum.VIIKKO,
-    LaajuusYksikkoEnum.OSAAMISPISTE,
-    LaajuusYksikkoEnum.VUOSI,
-    LaajuusYksikkoEnum.VUOSIVIIKKOTUNTI,
+    LaajuusYksikko.OPINTOPISTE,
+    LaajuusYksikko.OPINTOVIIKKO,
+    LaajuusYksikko.TUNTI,
+    LaajuusYksikko.VIIKKO,
+    LaajuusYksikko.OSAAMISPISTE,
+    LaajuusYksikko.VUOSI,
+    LaajuusYksikko.VUOSIVIIKKOTUNTI,
   ];
+});
+
+const laajuusAnnettu = computed(() => {
+  return props.nollaSallittu ? !_.isNil(props.modelValue.laajuus) : !!props.modelValue.laajuus;
 });
 
 const laajuusYksikkoLyhenne = computed(() => {
