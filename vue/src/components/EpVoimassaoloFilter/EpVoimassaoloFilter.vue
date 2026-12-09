@@ -49,6 +49,18 @@
       <span class="sr-only">{{ $t('voimassaolo-filtteri') }}</span>
       {{ $t('ei-voimassa') }}
     </EpToggle>
+    <EpToggle
+      v-if="queryData.poistettu != null"
+      v-model="queryData.poistettu"
+      class="haku-toggle"
+      :is-s-witch="false"
+    >
+      <span
+        v-if="queryData.poistettu"
+        class="sr-only"
+      >{{ $t('valittu') }}</span>
+      {{ $t('poistettu') }}
+    </EpToggle>
   </div>
 </template>
 
