@@ -3696,6 +3696,7 @@
     "toiminto": "Toiminto",
     "toiminto-kopioi-ja-palauttaa-valitsemasi-version-julkiseksi": "Toiminto kopioi ja palauttaa valitsemasi version julkiseksi",
     "toiminto-vaatii-oikeuden": "Toiminto vaatii oikeuden",
+    "toinen-kayttaja-muokkaa-sivua": "Toinen käyttäjä muokkaa sivua. Muokkaus on lukittu muilta, kunnes toinen käyttäjä vapauttaa sivun.",
     "toinen-opas": "Toinen opas",
     "toinen-opetussuunnitelma": "Toinen opetussuunnitelma",
     "toinen-perusteprojekti": "Toinen perusteprojekti",

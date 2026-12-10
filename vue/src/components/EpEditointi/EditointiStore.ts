@@ -298,9 +298,8 @@ export class EditointiStore {
       if (!this.state.isNew) {
         await this.init();
       }
-      EditointiStore.editing.value = true;
-
       await this.lock();
+      EditointiStore.editing.value = true;
 
       if (this.config.start) {
         await this.config.start();
@@ -308,7 +307,6 @@ export class EditointiStore {
     }
     catch (err) {
       this.logger.error('Editoinnin aloitus epäonnistui:', err);
-      this.state.currentLock = null;
     }
     finally {
       this.state.disabled = false;
