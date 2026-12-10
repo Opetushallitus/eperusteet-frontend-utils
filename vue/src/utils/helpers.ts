@@ -76,6 +76,12 @@ export function fixTipTapContent(html) {
   return container.innerHTML;
 }
 
+export function hasHtmlContent(html?: string | null) {
+  const container = document.createElement('div');
+  container.innerHTML = html || '';
+  return !!container.textContent?.trim() || !!container.querySelector('img, table');
+}
+
 /**
  * Move all chldren out of an element, and remove the element.
  */
