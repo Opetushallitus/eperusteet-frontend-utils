@@ -307,7 +307,6 @@ export class EditointiStore {
     }
     catch (err) {
       this.logger.error('Editoinnin aloitus epäonnistui:', err);
-      this.state.currentLock = null;
     }
     finally {
       this.state.disabled = false;
