@@ -67,9 +67,11 @@
 
 <script setup lang="ts">
 import { computed, inject } from 'vue';
+import type { Ref } from 'vue';
+import type { OpetussuunnitelmaExportDto } from '@shared/api/ylops';
+import type { LiiteDtoWrapper } from '@shared/tyypit';
 import EpCollapse from '@shared/components/EpCollapse/EpCollapse.vue';
 import EpContent from '@shared/components/EpContent/EpContent.vue';
-import EpAlert from '@shared/components/EpAlert/EpAlert.vue';
 import EpContentViewer from '@shared/components/EpContentViewer/EpContentViewer.vue';
 import EpPaikallinenTarkennus from '@shared/components/EpPaikallinenTarkennus/EpPaikallinenTarkennus.vue';
 
@@ -107,7 +109,7 @@ const props = defineProps({
     default: false,
   },
   kuvat: {
-    type: Array,
+    type: Array as () => LiiteDtoWrapper[],
     required: false,
   },
   termit: {
@@ -119,7 +121,7 @@ const props = defineProps({
 const emit = defineEmits(['update:object']);
 
 // Inject opetussuunnitelma
-const opetussuunnitelma = inject('opetussuunnitelma');
+const opetussuunnitelma = inject<Ref<OpetussuunnitelmaExportDto | null | undefined>>('opetussuunnitelma');
 
 const objectTeksti = computed({
   get: () => props.object?.[props.teksti],
@@ -131,7 +133,7 @@ const hasContent = computed(() => {
 });
 
 const pohjaNimi = computed(() => {
-  return opetussuunnitelma?.pohja?.nimi;
+  return opetussuunnitelma?.value?.pohja?.nimi;
 });
 </script>
 
