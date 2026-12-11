@@ -100,7 +100,7 @@ const props = defineProps({
   },
   perusteTekstiAvattu: {
     type: Boolean,
-    default: false,
+    default: true,
   },
   naytaSisaltoTyhjana: {
     type: Boolean,
