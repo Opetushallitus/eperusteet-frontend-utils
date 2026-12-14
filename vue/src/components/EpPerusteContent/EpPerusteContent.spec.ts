@@ -19,7 +19,6 @@ describe('EpPerusteContent', () => {
 
   it('Read-only', async () => {
     const wrapper = mount(EpPerusteContent, options({
-      perusteTekstiAvattu: true,
       perusteObject: {
         otsikko: {
           fi: 'otsikko1',
@@ -50,7 +49,6 @@ describe('EpPerusteContent', () => {
 
   it('Read-only - no perusteobject', async () => {
     const wrapper = mount(EpPerusteContent, options({
-      perusteTekstiAvattu: true,
       object: {
         teksti: {
           fi: 'teksti2',
@@ -65,7 +63,6 @@ describe('EpPerusteContent', () => {
 
   it('No local text', async () => {
     const wrapper = mount(EpPerusteContent, options({
-      perusteTekstiAvattu: true,
       perusteObject: {
         otsikko: {
           fi: 'otsikko1',
@@ -85,7 +82,6 @@ describe('EpPerusteContent', () => {
 
   it('No local text - editing', async () => {
     const wrapper = mount(EpPerusteContent, options({
-      perusteTekstiAvattu: true,
       isEditing: true,
       perusteObject: {
         otsikko: {
