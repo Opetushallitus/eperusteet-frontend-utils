@@ -60,6 +60,23 @@ describe('EpInput component', () => {
     expect(wrapper.text()).not.toContain('123');
   });
 
+  test('Renders numeric zero in view mode', async () => {
+    const wrapper = mount(EpInput, {
+      props: {
+        type: 'number',
+        modelValue: 0,
+      },
+      global: {
+        ...globalStubs,
+      },
+    });
+
+    await nextTick();
+
+    expect(wrapper.find('input').exists()).toBe(false);
+    expect(wrapper.text()).toBe('0');
+  });
+
   test.skip('Renders input with non current lang', async () => {
     const wrapper = mount(EpInput, {
       props: {

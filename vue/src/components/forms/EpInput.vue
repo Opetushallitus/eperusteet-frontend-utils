@@ -72,7 +72,7 @@
     <h2 v-if="isHeader">
       {{ val }}
     </h2>
-    <span v-else-if="val">{{ val }}{{ unit ? ' ' + $kaannaOlioTaiTeksti(unit) : '' }}</span>
+    <span v-else-if="val || (type === 'number' && val === 0)">{{ val }}{{ unit ? ' ' + $kaannaOlioTaiTeksti(unit) : '' }}</span>
     <span
       v-else-if="placeholderValue"
       class="placeholder"
