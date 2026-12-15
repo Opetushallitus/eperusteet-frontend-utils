@@ -39,3 +39,9 @@ export function flattenTree(item, childFunction) {
 export function nimiSearchIdentity(obj: any) {
   return _.toLower(Kielet.kaanna(obj.nimi));
 }
+
+export function hasHtmlContent(html?: string | null) {
+  const container = document.createElement('div');
+  container.innerHTML = html || '';
+  return !!container.textContent?.trim() || !!container.querySelector('img, table');
+}
