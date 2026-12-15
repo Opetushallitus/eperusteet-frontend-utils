@@ -1,5 +1,5 @@
 import { Kielet } from '@shared/stores/kieli';
-import { Koulutustyyppi, KoulutustyyppiToteutus } from '@shared/tyypit';
+import { Koulutustyyppi, KoulutustyyppiToteutus, LaajuusYksikko } from '@shared/tyypit';
 import _ from 'lodash';
 
 export const KoodistoLops2019LaajaAlaiset = 'laajaalainenosaaminenlops2021';
@@ -489,6 +489,19 @@ export function koulutuksenOsaLaajuusYksikko(koulutustyyppi?: string) {
 
 export function koulutuksenOsaTavoitteetOtsikko(koulutustyyppi?: string) {
   return koulutustyyppi === Koulutustyyppi.telmavalmentava ? 'osaamistavoitteet' : 'tavoitteet';
+
+}
+  
+export function laajuusYksikkoLyhenne(laajuusYksikko?: string) {
+  return _.toLower(laajuusYksikko || LaajuusYksikko.OPINTOPISTE) + '-lyhenne';
+}
+
+export function laajuusVali(minimiLaajuus?: number | null, laajuus?: number | null): string {
+  return _.filter([minimiLaajuus, laajuus], arvo => !_.isNil(arvo)).join(' - ');
+}
+
+export function isTpo2026(peruste): boolean {
+  return _.toLower(peruste?.toteutus) === KoulutustyyppiToteutus.tpo2026;
 }
 
 export function koulutustyyppiTheme(koulutustyyppi: string) {
