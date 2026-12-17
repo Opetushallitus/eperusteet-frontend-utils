@@ -489,9 +489,8 @@ export function koulutuksenOsaLaajuusYksikko(koulutustyyppi?: string) {
 
 export function koulutuksenOsaTavoitteetOtsikko(koulutustyyppi?: string) {
   return koulutustyyppi === Koulutustyyppi.telmavalmentava ? 'osaamistavoitteet' : 'tavoitteet';
-
 }
-  
+
 export function laajuusYksikkoLyhenne(laajuusYksikko?: string) {
   return _.toLower(laajuusYksikko || LaajuusYksikko.OPINTOPISTE) + '-lyhenne';
 }
