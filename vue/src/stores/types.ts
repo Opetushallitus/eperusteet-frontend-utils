@@ -12,6 +12,7 @@ export interface ITiedotteetProvider {
   fetch: () => Promise<void>;
   search: (query: TiedoteQuery) => Promise<Page<TiedoteDto>>;
   getTiedote: (id: number) => Promise<TiedoteDto>;
+  getAsiasanat: () => Promise<Record<string, string[]>>;
   save?: (tiedote: TiedoteDto) => Promise<void>;
   delete?: (tiedote: TiedoteDto) => Promise<void>;
 }

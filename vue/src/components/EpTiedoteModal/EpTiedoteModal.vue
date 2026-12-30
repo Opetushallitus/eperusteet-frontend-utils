@@ -344,6 +344,49 @@
             {{ $t('lisaa-tiedote') }}
           </EpButton>
         </ep-form-content>
+        <ep-form-content name="asiasana">
+          <EpMultiSelect
+            v-model="muokattavanTiedotteenAsiasanat"
+            :placeholder="$t('tiedote-asiasanat-placeholder')"
+            :tag-placeholder="$t('tiedote-asiasanat-lisays-placeholder')"
+            :search-identity="asiasanaIdentity"
+            :options="valittavatAsiasanat"
+            :max-height="500"
+            :multiple="true"
+            :close-on-select="false"
+            :taggable="true"
+            @tag="lisaaAsiasana"
+          >
+            <template #option="{ option }">
+              <span v-if="option.label">{{ option.label }}</span>
+              <span v-else>{{ option }}</span>
+            </template>
+
+            <template #checkbox>
+              <span />
+            </template>
+
+            <template #selection="{ values }">
+              <div
+                class="flex items-center"
+                :class="{ 'mb-2': values.length > 0 }"
+              >
+                <span
+                  v-for="value in values"
+                  :key="'value' + value"
+                  class="multiselect__tag"
+                >
+                  <span class="nimi">{{ value }}</span>
+                  <span
+                    class="multiselect__tag-icon clickable"
+                    @click.prevent
+                    @mousedown.prevent.stop="poistaAsiasana(value)"
+                  />
+                </span>
+              </div>
+            </template>
+          </EpMultiSelect>
+        </ep-form-content>
       </div>
 
       <div v-else>
@@ -567,6 +610,7 @@ import EpInput from '@shared/components/forms/EpInput.vue';
 import EpMultiListSelect, {
   MultiListSelectItem,
 } from '@shared/components/forms/EpMultiListSelect.vue';
+import EpMultiSelect from '@shared/components/forms/EpMultiSelect.vue';
 import EpToggle from '@shared/components/forms/EpToggle.vue';
 import { required } from '@vuelidate/validators';
 import { useVuelidate } from '@vuelidate/core';
@@ -594,6 +638,7 @@ import EpInputGroup from '@shared/components/EpInputGroup/EpInputGroup.vue';
 import EpKoodistoSelect from '@shared/components/EpKoodistoSelect/EpKoodistoSelect.vue';
 import EpTiedoteSelect from '@shared/components/EpTiedoteModal/EpTiedoteSelect.vue';
 import EpModal from '@shared/components/EpModal/EpModal.vue';
+import { Kielet } from '@shared/stores/kieli';
 import { ITiedotteetProvider } from '@shared/stores/types';
 import { requiredOneLang } from '@shared/validators/required';
 import {
@@ -659,6 +704,26 @@ const tuvaJulkaisu = ref(false);
 const kotoJulkaisu = ref(false);
 const muokkaavanKayttajanNimi = ref('');
 const muokattavaTiedote = ref<TiedoteDto>({});
+const asiasanaEhdotukset = ref<Record<string, string[]>>({});
+const valitunKielenAsiasanat = computed(() =>
+  asiasanaEhdotukset.value[Kielet.getSisaltoKieli.value] ?? [],
+);
+const muokattavanTiedotteenAsiasanat = computed({
+  get: () => muokattavaTiedote.value.asiasanat?.[Kielet.getSisaltoKieli.value] ?? [],
+  set: (asiasanat: string[]) => {
+    const kieli = Kielet.getSisaltoKieli.value;
+    muokattavaTiedote.value.asiasanat = {
+      ...muokattavaTiedote.value.asiasanat,
+      [kieli]: asiasanat,
+    };
+  },
+});
+const valittavatAsiasanat = computed(() => Array.from(new Set([
+  ...valitunKielenAsiasanat.value,
+  ...muokattavanTiedotteenAsiasanat.value,
+])));
+
+const asiasanaIdentity = (asiasana: string) => asiasana;
 
 const editing = ref(false);
 
@@ -827,8 +892,32 @@ function resetForm() {
   liitaPeruste.value = Boolean(props.peruste);
 }
 
-function lisaaTiedote() {
+const lisaaAsiasana = (asiasana: string) => {
+  muokattavanTiedotteenAsiasanat.value = [
+    ...muokattavanTiedotteenAsiasanat.value,
+    asiasana,
+  ];
+};
+
+const poistaAsiasana = (asiasana: string) => {
+  muokattavanTiedotteenAsiasanat.value =
+    muokattavanTiedotteenAsiasanat.value.filter(value => value !== asiasana);
+};
+
+async function haeAsiasanaEhdotukset() {
+  try {
+    asiasanaEhdotukset.value = props.tiedotteetStore
+      ? await props.tiedotteetStore.getAsiasanat()
+      : {};
+  }
+  catch {
+    asiasanaEhdotukset.value = {};
+  }
+}
+
+async function lisaaTiedote() {
   resetForm();
+  await haeAsiasanaEhdotukset();
   aloitaMuokkaus();
   modalRef.value?.show();
 }
@@ -840,6 +929,7 @@ async function muokkaa(id: number | undefined) {
   }
 
   try {
+    await haeAsiasanaEhdotukset();
     const tiedote = await props.tiedotteetStore!.getTiedote(id);
     muokattavaTiedote.value = {
       ..._.cloneDeep(tiedote),
