@@ -893,9 +893,14 @@ function resetForm() {
 }
 
 const lisaaAsiasana = (asiasana: string) => {
+  const siistittyAsiasana = asiasana.trim();
+  if (!siistittyAsiasana) {
+    return;
+  }
+
   muokattavanTiedotteenAsiasanat.value = [
     ...muokattavanTiedotteenAsiasanat.value,
-    asiasana,
+    siistittyAsiasana,
   ];
 };
 
