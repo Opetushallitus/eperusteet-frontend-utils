@@ -1070,7 +1070,11 @@ async function tallennaTiedote() {
       $success($t('tiedote-tallennettu'));
     }
     catch (e) {
-      if (_.includes(_.get(e, 'message'), '400')) {
+      const syy = _.get(e, 'response.data.syy');
+      if (syy === 'tiedote-asiasana-sisaltaa-kiellettyja-merkkeja') {
+        $fail($t('tiedote-asiasana-sisaltaa-kiellettyja-merkkeja'));
+      }
+      else if (_.includes(_.get(e, 'message'), '400')) {
         $fail($t('tiedotteen-tallennus-epaonnistui-sisaltovirhe'));
       }
       else {
