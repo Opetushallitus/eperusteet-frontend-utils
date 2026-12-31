@@ -374,7 +374,7 @@
                 <span
                   v-for="value in values"
                   :key="'value' + value"
-                  class="multiselect__tag"
+                  class="multiselect__tag asiasana_select"
                 >
                   <span class="nimi">{{ value }}</span>
                   <span
@@ -1216,5 +1216,9 @@ defineExpose({
 
 .voimassaolo {
   font-size: 0.9rem;
+}
+
+.asiasana_select{
+  margin-top: 0.5rem;
 }
 </style>
