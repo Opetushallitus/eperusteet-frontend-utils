@@ -905,8 +905,8 @@ const lisaaAsiasana = (asiasana: string) => {
 };
 
 const poistaAsiasana = (asiasana: string) => {
-  muokattavanTiedotteenAsiasanat.value =
-    muokattavanTiedotteenAsiasanat.value.filter(value => value !== asiasana);
+  muokattavanTiedotteenAsiasanat.value = muokattavanTiedotteenAsiasanat.value
+    .filter(value => value !== asiasana);
 };
 
 async function haeAsiasanaEhdotukset() {
